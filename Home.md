@@ -70,3 +70,5 @@ Execute powershell script by the following command:
 ```powershell
 powershell -File build.ps1
 ```
+
+Note that, due to the limited support of the Go's WebAssembly test, we need to run tests on Unix / Linux / macOS.
