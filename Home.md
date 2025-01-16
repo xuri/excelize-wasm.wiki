@@ -14,25 +14,25 @@ WASM = ${DIST}/excelize.wasm
 
 make: install test build
 install:
-    npm install
+	npm install
 test:
-    cd cmd && GOOS=js GOARCH=wasm go test -v \
-        -exec="${GOROOT}/misc/wasm/go_js_wasm_exec" \
-        -coverprofile=c.out ./ && go tool cover -html=c.out
+	cd cmd && GOOS=js GOARCH=wasm go test -v \
+		-exec="${GOROOT}/misc/wasm/go_js_wasm_exec" \
+		-coverprofile=c.out ./ && go tool cover -html=c.out
 build:
-    rm -rf ${DIST} && mkdir ${DIST}
-    node ./node_modules/.bin/rollup -c
-    cd cmd && GOOS=js GOARCH=wasm CGO_ENABLED=0 \
-        go build -v -a -ldflags="-w -s" \
-        -gcflags=-trimpath=${GOPATH} \
-        -asmflags=-trimpath=${GOPATH} \
-        -o ../dist/excelize.wasm ./main.go
-    gzip -f --best ${WASM}
-    cd ..
-    cp LICENSE ${DIST}
-    cp README.md ${DIST}
-    cp package.json ${DIST}
-    cp ${SRC}/index.d.ts ${DIST}
+	rm -rf ${DIST} && mkdir ${DIST}
+	node ./node_modules/.bin/rollup -c
+	cd cmd && GOOS=js GOARCH=wasm CGO_ENABLED=0 \
+		go build -v -a -ldflags="-w -s" \
+		-gcflags=-trimpath=${GOPATH} \
+		-asmflags=-trimpath=${GOPATH} \
+		-o ../dist/excelize.wasm ./main.go
+	gzip -f --best ${WASM}
+	cd ..
+	cp LICENSE ${DIST}
+	cp README.md ${DIST}
+	cp package.json ${DIST}
+	cp ${SRC}/index.d.ts ${DIST}
 ```
 
 Build on Windows by following Powershell `build.ps1`:
