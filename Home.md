@@ -17,7 +17,7 @@ install:
 	npm install
 test:
 	cd cmd && GOOS=js GOARCH=wasm go test -v \
-		-exec="${GOROOT}/misc/wasm/go_js_wasm_exec" \
+		-exec="${GOROOT}/lib/wasm/go_js_wasm_exec" \
 		-coverprofile=c.out ./ && go tool cover -html=c.out
 build:
 	rm -rf ${DIST} && mkdir ${DIST}
