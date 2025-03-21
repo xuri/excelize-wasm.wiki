@@ -54,9 +54,7 @@ mkdir $DIST
 cd cmd
 $env:GOOS="js"; $env:GOARCH="wasm"; $env:CGO_ENABLED=0; `
 go test -exec="node $env:GOROOT\lib\wasm\wasm_exec.js" .
-Remove-Item env:GOOS
-Remove-Item env:GOARCH
-Remove-Item env:CGO_ENABLED
+
 $env:GOOS="js"; $env:GOARCH="wasm"; $env:CGO_ENABLED=0; `
     go build -v -a -ldflags="-w -s" `
     -gcflags=-trimpath=$GOPATH `
