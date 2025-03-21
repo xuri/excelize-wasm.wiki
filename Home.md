@@ -2,7 +2,7 @@
 
 ## Environment Requirements
 
-- [Go 1.22.0 and later](https://go.dev)
+- [Go 1.24.0 and later](https://go.dev)
 - [Node.JS v18.0.0 and later](https://nodejs.org)
 
 Build on Unix / Linux / macOS by following `Makefile`:
@@ -53,6 +53,11 @@ mkdir $DIST
 .\node_modules\.bin\rollup -c
 cd cmd
 $env:GOOS="js"; $env:GOARCH="wasm"; $env:CGO_ENABLED=0; `
+go test -exec="node $env:GOROOT\lib\wasm\wasm_exec.js" .
+Remove-Item env:GOOS
+Remove-Item env:GOARCH
+Remove-Item env:CGO_ENABLED
+$env:GOOS="js"; $env:GOARCH="wasm"; $env:CGO_ENABLED=0; `
     go build -v -a -ldflags="-w -s" `
     -gcflags=-trimpath=$GOPATH `
     -asmflags=-trimpath=$GOPATH `
@@ -62,7 +67,7 @@ gzip -f --best $WASM
 Copy-Item LICENSE $DIST
 Copy-Item README.md $DIST
 Copy-Item package.json $DIST
-Copy-Item $SRC\index.d.ts $DIST 
+Copy-Item $SRC\index.d.ts $DIST
 ```
 
 Execute powershell script by the following command:
