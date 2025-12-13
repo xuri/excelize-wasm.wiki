@@ -14,7 +14,7 @@ WASM = ${DIST}/excelize.wasm
 
 make: install test build
 install:
-	npm install
+	npm ci
 test:
 	cd cmd && GOOS=js GOARCH=wasm go test -v \
 		-exec="${GOROOT}/lib/wasm/go_js_wasm_exec" \
@@ -45,7 +45,7 @@ $SRC = ".\src"
 $WASM = "$DIST\excelize.wasm"
 $GOPATH = go env GOPATH
 
-npm install
+npm ci
 if (Test-Path $DIST) {
     Remove-Item -Recurse -Force $DIST
 }
